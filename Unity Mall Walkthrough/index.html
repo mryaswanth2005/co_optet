@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0d0a07">
+  <title>Co-optex Unity Mall — Interactive Walkthrough</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- The 16:9 film frame: always covers the full screen, edge to edge -->
+  <main id="frame" aria-label="Unity Mall walkthrough">
+    <div id="drift">
+    <div id="cam">
+      <img class="still" id="stillA" alt="" draggable="false">
+      <img class="still" id="stillB" alt="" draggable="false">
+      <div id="clips"></div>
+      <div id="hotspots" role="navigation" aria-label="Destinations"></div>
+    </div>
+    </div>
+    <div class="vignette" aria-hidden="true"></div>
+  </main>
+
+  <!-- Interface -->
+  <header id="brand" class="ui">
+    <span class="brand-mark" aria-hidden="true"></span>
+    <span class="brand-text">Co-optex <em>Unity Mall</em></span>
+  </header>
+
+  <section id="place" class="ui" aria-live="polite">
+    <span class="place-rule" aria-hidden="true"></span>
+    <span id="placeLoc" class="place-loc"></span>
+    <h1 id="placeTitle" class="place-title"></h1>
+  </section>
+
+  <button id="back" class="ui back" type="button" aria-label="Back to Atrium">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span>Back to Atrium</span>
+  </button>
+
+  <p id="hint" class="ui hint">Select a golden ring to explore</p>
+
+  <!-- Floating floor selector -->
+  <nav id="floors" class="ui floors" aria-label="Floors">
+    <span class="floors-glow" aria-hidden="true"></span>
+    <button type="button" class="floor" data-floor="ground"><span class="f-full">Ground Floor</span><span class="f-short">Ground</span></button>
+    <button type="button" class="floor" data-floor="first"><span class="f-full">First Floor</span><span class="f-short">First</span></button>
+    <button type="button" class="floor" data-floor="second"><span class="f-full">Second Floor</span><span class="f-short">Second</span></button>
+    <button type="button" class="floor" data-floor="third"><span class="f-full">Third Floor</span><span class="f-short">Third</span></button>
+  </nav>
+
+  <div id="toast" class="toast" role="status" aria-live="polite">
+    <span class="toast-title">Second Floor</span>
+    <span class="toast-sub">Coming soon</span>
+  </div>
+
+  <!-- Intro curtain -->
+  <div id="curtain" aria-hidden="true">
+    <div class="curtain-inner">
+      <span class="curtain-loc">Co-optex Campus · Chennai</span>
+      <span class="curtain-title">Unity Mall</span>
+      <span class="curtain-bar"><i id="loadbar"></i></span>
+    </div>
+  </div>
+
+  <!-- Portrait phone: rotate prompt -->
+  <div id="rotate" role="dialog" aria-modal="true" aria-labelledby="rotateTitle">
+    <div class="rotate-inner">
+      <div class="phone" aria-hidden="true"><span class="phone-screen"></span><span class="phone-notch"></span></div>
+      <p id="rotateTitle" class="rotate-title">Rotate your phone</p>
+      <p class="rotate-sub">for the best experience</p>
+    </div>
+  </div>
+
+  <!-- Hotspot editor (only with ?edit in the address) -->
+  <aside id="editor" hidden>
+    <strong>Hotspot editor</strong>
+    <p>Drag rings to reposition. Values are % of the video frame.</p>
+    <pre id="editorOut"></pre>
+    <button id="editorCopy" type="button">Copy scene JSON</button>
+  </aside>
+
+  <script src="js/gsap.min.js"></script>
+  <script src="js/scenes.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
